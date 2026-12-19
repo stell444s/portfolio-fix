@@ -157,19 +157,13 @@
     var drawerBackdrop = document.getElementById('drawer-backdrop');
     var drawerOpenBtn = document.getElementById('drawer-open-btn');
     var drawerCloseBtn = document.getElementById('drawer-close-btn');
-    var archiveOverlay = document.getElementById('archive-overlay');
-    var detailOverlay = document.getElementById('detail-overlay');
-    var portalWipe = document.getElementById('portal-wipe');
-    var mainReturnTrigger = null;
 
     function isDrawerOpen() {
         return Boolean(drawerSystem && drawerSystem.classList.contains('is-open'));
     }
 
     function syncScrollLock() {
-        var archiveOpen = archiveOverlay && !archiveOverlay.hidden;
-        var detailOpen = detailOverlay && !detailOverlay.hidden;
-        document.body.classList.toggle('lock-scroll', Boolean(isDrawerOpen() || archiveOpen || detailOpen));
+        document.body.classList.toggle('lock-scroll', isDrawerOpen());
     }
 
     function setDrawerOpen(open, restoreFocus) {
@@ -208,302 +202,24 @@
         });
     }
 
-    Array.prototype.slice.call(document.querySelectorAll('.drawer-nav a[href^="#"]')).forEach(function (link) {
+    Array.prototype.slice.call(document.querySelectorAll('.drawer-nav a')).forEach(function (link) {
         link.addEventListener('click', function () {
             setDrawerOpen(false, false);
         });
     });
 
-    // Circular ink portal wipe transition (matching reference video t=38.8s & t=48.5s)
-    var portalBusy = false;
-
-    function resolveOrigin(source) {
-        if (source && typeof source.clientX === 'number' && (source.clientX || source.clientY)) {
-            return { x: source.clientX, y: source.clientY };
-        }
-        var el = source && source.currentTarget ? source.currentTarget : source;
-        if (el && typeof el.getBoundingClientRect === 'function') {
-            var rect = el.getBoundingClientRect();
-            return { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height / 2) };
-        }
-        return { x: Math.round(window.innerWidth * 0.85), y: 44 };
-    }
-
-    function runPortalTransition(originSource, swapFn) {
-        if (reducedMotion || !portalWipe) {
-            swapFn();
-            return;
-        }
-        if (portalBusy) return;
-        portalBusy = true;
-
-        var pt = resolveOrigin(originSource);
-        portalWipe.classList.add('is-active');
-        portalWipe.style.transition = 'none';
-        portalWipe.style.clipPath = 'circle(0px at ' + pt.x + 'px ' + pt.y + 'px)';
-        void portalWipe.offsetWidth;
-
-        portalWipe.style.transition = 'clip-path 0.36s cubic-bezier(0.76, 0, 0.24, 1)';
-        portalWipe.style.clipPath = 'circle(150vmax at ' + pt.x + 'px ' + pt.y + 'px)';
-
-        setTimeout(function () {
-            swapFn();
-
-            portalWipe.style.transition = 'none';
-            portalWipe.style.clipPath = 'circle(150vmax at 16% 12%)';
-            void portalWipe.offsetWidth;
-
-            portalWipe.style.transition = 'clip-path 0.44s cubic-bezier(0.16, 1, 0.3, 1)';
-            portalWipe.style.clipPath = 'circle(0px at 16% 12%)';
-
-            setTimeout(function () {
-                portalWipe.classList.remove('is-active');
-                portalWipe.style.transition = 'none';
-                portalBusy = false;
-            }, 450);
-        }, 365);
-    }
-
-    function pulseOverlayEntrance(overlayEl) {
-        if (!overlayEl || reducedMotion) return;
-        overlayEl.classList.remove('is-entering');
-        void overlayEl.offsetWidth;
-        overlayEl.classList.add('is-entering');
-    }
-
-    // Project study dataset
-    var projectsData = {
-        reporting: {
-            kicker: 'PROJECT 01 / AKUNTANSI KEUANGAN',
-            title: 'Financial Reporting & Reconciliation',
-            summary: 'Pencatatan dan analisis transaksi keuangan studi kasus berdasarkan prinsip akuntansi yang berlaku untuk menghasilkan laporan laba rugi, laporan perubahan ekuitas, dan neraca keuangan yang seimbang.',
-            role: 'Praktikan Akuntansi Keuangan',
-            discipline: 'Pelaporan Keuangan & Rekonsiliasi',
-            steps: [
-                'Memeriksa bukti transaksi harian dan melakukan klasifikasi akun ke dalam jurnal umum maupun jurnal khusus.',
-                'Memindahkan saldo akun ke buku besar dan menyusun neraca saldo awal periode.',
-                'Menghitung serta mencatat ayat jurnal penyesuaian akhir periode pada kertas kerja Microsoft Excel.',
-                'Menyusun rekonsiliasi saldo dan menyajikan Laporan Laba Rugi, Perubahan Ekuitas, serta Neraca.'
-            ],
-            outcomeLead: 'Menata alur pembukuan yang rapi dari bukti transaksi mentah menjadi paket laporan keuangan yang mudah ditelusuri.',
-            outcomes: [
-                'Meminimalkan selisih pencatatan melalui pemeriksaan silang antar-lajur di kertas kerja Excel.',
-                'Memastikan keseimbangan posisi aset, liabilitas, dan ekuitas sesuai persamaan dasar akuntansi.',
-                'Menyajikan format laporan yang terstruktur dan siap diperiksa dalam evaluasi praktikum.'
-            ],
-            tags: ['ACCOUNTING', 'RECONCILIATION', 'ADJUSTING ENTRIES', 'FINANCIAL STATEMENTS', 'MICROSOFT EXCEL'],
-            nextId: 'taxation'
-        },
-        taxation: {
-            kicker: 'PROJECT 02 / PERPAJAKAN',
-            title: 'Taxation Case Studies (PPh & PPN)',
-            summary: 'Studi kasus perhitungan kewajiban pajak dasar yang mencakup Pajak Penghasilan (PPh) dan Pajak Pertambahan Nilai (PPN) dari skenario transaksi komersial akademik sesuai regulasi perpajakan.',
-            role: 'Mahasiswa Studi Perpajakan',
-            discipline: 'Perhitungan PPh & PPN',
-            steps: [
-                'Mengidentifikasi subjek, objek pajak, serta kategori transaksi yang dikenakan PPh maupun PPN.',
-                'Menghitung Dasar Pengenaan Pajak (DPP) dari nilai transaksi komersial studi kasus.',
-                'Menerapkan tarif PPh yang relevan serta menghitung selisih PPN Keluaran dan PPN Masukan.',
-                'Mencatat jurnal akuntansi perpajakan untuk mengakui utang atau pajak dibayar di muka.'
-            ],
-            outcomeLead: 'Melatih ketelitian perhitungan kewajiban pajak agar pencatatan komersial selaras dengan ketentuan fiskal.',
-            outcomes: [
-                'Pemisahan komponen PPN Masukan dan PPN Keluaran secara tertib dari bukti faktur.',
-                'Perhitungan potongan PPh yang terukur menggunakan lembar kerja terstruktur.',
-                'Integrasi nilai pajak terutang langsung ke dalam siklus pencatatan jurnal akuntansi.'
-            ],
-            tags: ['TAXATION', 'PPH', 'PPN', 'TAX COMPLIANCE', 'SPREADSHEET'],
-            nextId: 'odoo'
-        },
-        odoo: {
-            kicker: 'PROJECT 03 / SISTEM INFORMASI AKUNTANSI',
-            title: 'Odoo ERP Simulation',
-            summary: 'Simulasi operasional modul akuntansi pada sistem Enterprise Resource Planning (Odoo) mulai dari pengaturan transaksi faktur, validasi pembayaran, hingga penarikan laporan keuangan dasar.',
-            role: 'Operator Simulasi ERP',
-            discipline: 'Sistem Informasi Akuntansi',
-            steps: [
-                'Meninjau struktur bagan akun (Chart of Accounts) dan jurnal operasional di dalam modul akuntansi Odoo.',
-                'Memasukkan dokumen faktur pelanggan (Customer Invoice) serta tagihan pemasok (Vendor Bill).',
-                'Menjalankan simulasi validasi pembayaran dan pencocokan mutasi kas/bank pada sistem.',
-                'Menarik serta memverifikasi laporan laba rugi dan neraca dasar yang dihasilkan otomatis oleh Odoo.'
-            ],
-            outcomeLead: 'Memahami bagaimana transaksi operasional bisnis terhubung langsung ke buku besar dalam sistem ERP modern.',
-            outcomes: [
-                'Penelusuran jejak audit (audit trail) dari dokumen faktur hingga ayat jurnal otomatis.',
-                'Pemahaman alur kerja terintegrasi antara pencatatan piutang, utang, dan kas.',
-                'Pemeriksaan konsistensi angka laporan output ERP terhadap data transaksi yang diinput.'
-            ],
-            tags: ['ODOO ERP', 'ACCOUNTING MODULE', 'WORKFLOW SIMULATION', 'DATA ENTRY', 'REPORTING'],
-            nextId: 'reporting'
-        }
-    };
-
-    function populateProjectDetail(projectId) {
-        var item = projectsData[projectId];
-        if (!item) return false;
-
-        document.getElementById('detail-kicker').textContent = item.kicker;
-        document.getElementById('detail-title').textContent = item.title;
-        document.getElementById('detail-summary').textContent = item.summary;
-        document.getElementById('detail-role').textContent = item.role;
-        document.getElementById('detail-discipline').textContent = item.discipline;
-        document.getElementById('detail-outcome-lead').textContent = item.outcomeLead;
-
-        var stepsList = document.getElementById('detail-steps');
-        stepsList.innerHTML = '';
-        item.steps.forEach(function (step, idx) {
-            var li = document.createElement('li');
-            var num = document.createElement('span');
-            num.className = 'tabular';
-            num.textContent = '0' + (idx + 1);
-            var text = document.createElement('span');
-            text.textContent = step;
-            li.appendChild(num);
-            li.appendChild(text);
-            stepsList.appendChild(li);
-        });
-
-        var outcomesList = document.getElementById('detail-outcomes');
-        outcomesList.innerHTML = '';
-        item.outcomes.forEach(function (pt) {
-            var li = document.createElement('li');
-            li.textContent = pt;
-            outcomesList.appendChild(li);
-        });
-
-        var tagsList = document.getElementById('detail-tags');
-        tagsList.innerHTML = '';
-        item.tags.forEach(function (tag) {
-            var li = document.createElement('li');
-            li.textContent = tag;
-            tagsList.appendChild(li);
-        });
-
-        var nextBtn = document.getElementById('detail-next-btn');
-        var nextData = projectsData[item.nextId];
-        if (nextBtn && nextData) {
-            nextBtn.setAttribute('data-next-id', item.nextId);
-            document.getElementById('detail-next-title').textContent = nextData.title;
-        }
-        return true;
-    }
-
-    function recordMainTrigger(triggerEl) {
-        if (!triggerEl) return;
-        var insideOverlay = (archiveOverlay && archiveOverlay.contains(triggerEl)) ||
-            (detailOverlay && detailOverlay.contains(triggerEl));
-        if (!insideOverlay) {
-            mainReturnTrigger = triggerEl;
-        }
-    }
-
-    function openArchive(triggerEl, eventObj) {
-        if (!archiveOverlay) return;
-        recordMainTrigger(triggerEl);
-        runPortalTransition(eventObj || triggerEl, function () {
-            setDrawerOpen(false, false);
-            if (detailOverlay) detailOverlay.hidden = true;
-            archiveOverlay.hidden = false;
-            var scroller = archiveOverlay.querySelector('.overlay-scroll');
-            if (scroller) scroller.scrollTop = 0;
-            pulseOverlayEntrance(archiveOverlay);
-            syncScrollLock();
-            var closeBtn = archiveOverlay.querySelector('[data-close-overlay]');
-            if (closeBtn) closeBtn.focus();
-        });
-    }
-
-    function openProjectDetail(projectId, triggerEl, eventObj) {
-        if (!projectsData[projectId] || !detailOverlay) return;
-        recordMainTrigger(triggerEl);
-        runPortalTransition(eventObj || triggerEl, function () {
-            populateProjectDetail(projectId);
-            setDrawerOpen(false, false);
-            if (archiveOverlay) archiveOverlay.hidden = true;
-            detailOverlay.hidden = false;
-            var scroller = detailOverlay.querySelector('.overlay-scroll');
-            if (scroller) scroller.scrollTop = 0;
-            pulseOverlayEntrance(detailOverlay);
-            syncScrollLock();
-            var closeBtn = detailOverlay.querySelector('[data-close-overlay]');
-            if (closeBtn) closeBtn.focus();
-        });
-    }
-
-    function closeAllOverlays(eventObj) {
-        var activeOverlay = (detailOverlay && !detailOverlay.hidden) ? detailOverlay :
-            ((archiveOverlay && !archiveOverlay.hidden) ? archiveOverlay : null);
-        var origin = eventObj || (activeOverlay ? activeOverlay.querySelector('[data-close-overlay]') : null);
-
-        runPortalTransition(origin, function () {
-            if (archiveOverlay) archiveOverlay.hidden = true;
-            if (detailOverlay) detailOverlay.hidden = true;
-            syncScrollLock();
-            if (mainReturnTrigger && mainReturnTrigger.offsetParent !== null) {
-                mainReturnTrigger.focus();
-            } else if (drawerOpenBtn) {
-                drawerOpenBtn.focus();
-            }
-        });
-    }
-
-    Array.prototype.slice.call(document.querySelectorAll('[data-open-archive]')).forEach(function (btn) {
-        btn.addEventListener('click', function (event) {
-            openArchive(btn, event);
-        });
-    });
-
-    Array.prototype.slice.call(document.querySelectorAll('[data-open-project]')).forEach(function (btn) {
-        btn.addEventListener('click', function (event) {
-            openProjectDetail(btn.getAttribute('data-open-project'), btn, event);
-        });
-    });
-
-    Array.prototype.slice.call(document.querySelectorAll('[data-close-overlay]')).forEach(function (btn) {
-        btn.addEventListener('click', function (event) {
-            closeAllOverlays(event);
-        });
-    });
-
-    var toArchiveBtn = document.getElementById('detail-to-archive-btn');
-    if (toArchiveBtn) {
-        toArchiveBtn.addEventListener('click', function (event) {
-            openArchive(toArchiveBtn, event);
-        });
-    }
-
-    var detailNextBtn = document.getElementById('detail-next-btn');
-    if (detailNextBtn) {
-        detailNextBtn.addEventListener('click', function (event) {
-            var nextId = detailNextBtn.getAttribute('data-next-id');
-            if (nextId) openProjectDetail(nextId, detailNextBtn, event);
-        });
-    }
-
-    function getActiveModal() {
-        if (detailOverlay && !detailOverlay.hidden) return detailOverlay;
-        if (archiveOverlay && !archiveOverlay.hidden) return archiveOverlay;
-        if (isDrawerOpen()) return drawer;
-        return null;
-    }
-
     document.addEventListener('keydown', function (event) {
-        var activeModal = getActiveModal();
-        if (!activeModal) return;
+        if (!isDrawerOpen()) return;
 
         if (event.key === 'Escape') {
             event.preventDefault();
-            if (activeModal === drawer) {
-                setDrawerOpen(false, true);
-            } else {
-                closeAllOverlays(null);
-            }
+            setDrawerOpen(false, true);
             return;
         }
 
-        if (event.key === 'Tab') {
+        if (event.key === 'Tab' && drawer) {
             var focusables = Array.prototype.slice.call(
-                activeModal.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')
+                drawer.querySelectorAll('a[href], button:not(:disabled), [tabindex]:not([tabindex="-1"])')
             ).filter(function (el) {
                 return el.offsetParent !== null;
             });
@@ -520,71 +236,9 @@
         }
     });
 
-    // Archive filter + search + Empty State
-    var archivePills = Array.prototype.slice.call(document.querySelectorAll('[data-archive-cat]'));
-    var archiveSearch = document.getElementById('archive-search');
-    var archiveCards = Array.prototype.slice.call(document.querySelectorAll('.archive-card'));
-    var archiveEmpty = document.getElementById('archive-empty');
-    var archiveResetBtn = document.getElementById('archive-reset-btn');
-    var archiveCountLabel = document.getElementById('archive-count-label');
-    var activeArchiveCat = 'all';
-
-    function filterArchive() {
-        var query = archiveSearch ? archiveSearch.value.trim().toLowerCase() : '';
-        var visibleCount = 0;
-
-        archiveCards.forEach(function (card) {
-            var catMatch = activeArchiveCat === 'all' || card.getAttribute('data-cat') === activeArchiveCat;
-            var haystack = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
-            var queryMatch = !query || haystack.indexOf(query) !== -1;
-            var show = catMatch && queryMatch;
-            card.hidden = !show;
-            if (show) visibleCount += 1;
-        });
-
-        if (archiveCountLabel) {
-            archiveCountLabel.textContent = 'MENAMPILKAN 0' + visibleCount + ' STUDI KASUS';
-        }
-        if (archiveEmpty) {
-            archiveEmpty.hidden = visibleCount > 0;
-        }
-    }
-
-    archivePills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-            activeArchiveCat = pill.getAttribute('data-archive-cat') || 'all';
-            archivePills.forEach(function (p) {
-                var isMatch = p === pill;
-                p.classList.toggle('is-active', isMatch);
-                p.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-            });
-            filterArchive();
-        });
-    });
-
-    if (archiveSearch) {
-        archiveSearch.addEventListener('input', filterArchive);
-    }
-
-    if (archiveResetBtn) {
-        archiveResetBtn.addEventListener('click', function () {
-            activeArchiveCat = 'all';
-            if (archiveSearch) archiveSearch.value = '';
-            archivePills.forEach(function (p) {
-                var isAll = p.getAttribute('data-archive-cat') === 'all';
-                p.classList.toggle('is-active', isAll);
-                p.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-            });
-            filterArchive();
-            if (archiveSearch) archiveSearch.focus();
-        });
-    }
-
-    // Selected Projects 2-slide preview switcher
+    // Selected Project 2-slide preview switcher (Live Shot <-> Feature Architecture)
     var slideCaptions = [
-        ['ALUR REKONSILIASI & KERTAS KERJA', 'KOMPONEN OUTPUT LAPORAN KEUANGAN'],
-        ['SKEMA PERHITUNGAN DPP, PPH & PPN', 'VERIFIKASI TARIF & KEPATUHAN PAJAK'],
-        ['ALUR INPUT TRANSAKSI & PELAPORAN ODOO', 'INTEGRASI JURNAL OTOMATIS ERP']
+        ['TAMPILAN WEBSITE SINGGAH-SANA-MUSIK.MY.ID', 'ALUR PEMESANAN, KASIR CLOUD & ADMIN']
     ];
 
     Array.prototype.slice.call(document.querySelectorAll('[data-slider]')).forEach(function (slider, sliderIdx) {
