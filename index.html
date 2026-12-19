@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizki Ramanda Putra · Accounting &amp; ERP Portfolio</title>
+    <meta name="description" content="Portofolio Rizki Ramanda Putra, mahasiswa D4 Komputerisasi Akuntansi Politeknik Negeri Semarang. Fokus pada pelaporan keuangan, perpajakan PPh &amp; PPN, dan Odoo ERP.">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('rizki-showcase-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#home" class="brand-capsule liquid-glass">
+                <span class="brand-monogram" aria-hidden="true">R</span>
+                <span class="brand-wordmark">RIZKI / PORTFOLIO</span>
+            </a>
+
+            <div class="header-actions">
+                <div class="mode-switcher liquid-glass" role="group" aria-label="Pilih mode tampilan">
+                    <button type="button" class="mode-btn is-active" data-set-theme="light" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4.5"></circle>
+                            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+                        </svg>
+                        <span>Terang</span>
+                    </button>
+                    <button type="button" class="mode-btn" data-set-theme="dark" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20.4 14.8A8.5 8.5 0 0 1 9.2 3.6a8.5 8.5 0 1 0 11.2 11.2z"></path>
+                        </svg>
+                        <span>Gelap</span>
+                    </button>
+                </div>
+
+                <button type="button" id="drawer-open-btn" class="menu-pill liquid-glass" aria-expanded="false" aria-controls="nav-drawer">
+                    <span>MENU</span>
+                    <span class="menu-plus" aria-hidden="true">+</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="drawer-system" class="drawer-system" aria-hidden="true">
+        <div id="drawer-backdrop" class="drawer-backdrop"></div>
+        <div class="drawer-curtain drawer-curtain-first" aria-hidden="true"></div>
+        <div class="drawer-curtain drawer-curtain-second" aria-hidden="true"></div>
+
+        <aside id="nav-drawer" class="nav-drawer" aria-label="Menu navigasi utama">
+            <div class="drawer-top">
+                <span class="drawer-caption">NAVIGATION</span>
+                <button type="button" id="drawer-close-btn" class="close-pill">
+                    <span>CLOSE</span>
+                    <span aria-hidden="true">✕</span>
+                </button>
+            </div>
+
+            <nav class="drawer-nav" aria-label="Daftar bagian portofolio">
+                <ul class="drawer-list">
+                    <li class="drawer-line-mask">
+                        <a href="#home" class="drawer-item" style="--item-idx: 0;">
+                            <span class="drawer-title">HOME</span>
+                            <span class="drawer-num tabular">01</span>
+                        </a>
+                    </li>
+                    <li class="drawer-line-mask">
+                        <a href="#about" class="drawer-item" style="--item-idx: 1;">
+                            <span class="drawer-title">ABOUT</span>
+                            <span class="drawer-num tabular">02</span>
+                        </a>
+                    </li>
+                    <li class="drawer-line-mask">
+                        <a href="#experience" class="drawer-item" style="--item-idx: 2;">
+                            <span class="drawer-title">EXPERIENCE</span>
+                            <span class="drawer-num tabular">03</span>
+                        </a>
+                    </li>
+                    <li class="drawer-line-mask">
+                        <a href="#projects" class="drawer-item" style="--item-idx: 3;">
+                            <span class="drawer-title">PROJECTS</span>
+                            <span class="drawer-num tabular">04</span>
+                        </a>
+                    </li>
+                    <li class="drawer-line-mask">
+                        <button type="button" class="drawer-item drawer-btn-item" style="--item-idx: 4;" data-open-archive>
+                            <span class="drawer-title">ALL PROJECTS</span>
+                            <span class="drawer-num tabular">05</span>
+                        </button>
+                    </li>
+                    <li class="drawer-line-mask">
+                        <a href="#contact" class="drawer-item" style="--item-idx: 5;">
+                            <span class="drawer-title">CONTACT</span>
+                            <span class="drawer-num tabular">06</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="drawer-footer">
+                <p class="drawer-social-label">SOCIALS &amp; DIRECT</p>
+                <div class="drawer-socials">
+                    <a href="mailto:rizki.44124327@mhs.polines.ac.id">EMAIL</a>
+                    <a href="https://wa.me/6285156309320" target="_blank" rel="noopener noreferrer">WHATSAPP</a>
+                    <a href="https://www.linkedin.com/in/rizki-ramanda-putra-6647b1380" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="portal-wipe" class="portal-wipe" aria-hidden="true"></div>
+
+    <main id="main-content">
+        <section id="home" class="hero-stage" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <div class="hero-socials" aria-label="Tautan profil dan kontak cepat">
+                        <a href="https://www.linkedin.com/in/rizki-ramanda-putra-6647b1380" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Profil LinkedIn Rizki Ramanda Putra">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/6285156309320" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Hubungi Rizki melalui WhatsApp">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </a>
+                        <a href="mailto:rizki.44124327@mhs.polines.ac.id" class="social-icon-link" aria-label="Kirim email ke Rizki">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-10 6L2 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <p class="hero-location">CENTRAL JAVA · INDONESIA</p>
+
+                    <h1 id="hero-title" class="hero-display">
+                        <span class="hero-title-mask">
+                            <span class="hero-title-inner">Hi, I’m <em>Rizki.</em></span>
+                        </span>
+                    </h1>
+
+                    <p class="hero-role">
+                        <span id="hero-typewriter" data-full-text="Accounting &amp; ERP Student">Accounting &amp; ERP Student</span>
+                        <span class="role-cursor" aria-hidden="true"></span>
+                    </p>
+
+                    <p class="hero-desc">
+                        Mahasiswa D4 Komputerisasi Akuntansi Politeknik Negeri Semarang (IPK 3.50). Mendalami penyusunan laporan keuangan, perhitungan pajak PPh &amp; PPN, serta sistem informasi akuntansi berbasis Odoo ERP.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="pill-btn pill-btn-dark">LIHAT PROYEK</a>
+                        <a href="#contact" class="pill-btn pill-btn-outline">HUBUNGI SAYA</a>
+                    </div>
+                </div>
+
+                <div class="hero-portrait-wrap">
+                    <div class="portrait-ambient" aria-hidden="true"></div>
+                    <div class="portrait-entrance-shell">
+                        <figure class="hero-portrait-card liquid-glass" id="hero-tilt-card">
+                            <div class="portrait-glare" aria-hidden="true"></div>
+                            <div class="portrait-photo-box">
+                                <picture>
+                                    <source srcset="rizki-portrait.webp" type="image/webp">
+                                    <img
+                                        id="hero-tilt-photo"
+                                        src="rizki-portrait.jpg"
+                                        alt="Potret Rizki Ramanda Putra di depan gedung kampus Politeknik Negeri Semarang"
+                                        width="720"
+                                        height="960"
+                                        fetchpriority="high"
+                                        decoding="async"
+                                    >
+                                </picture>
+                            </div>
+                            <figcaption class="portrait-status-bar" id="hero-tilt-badge">
+                                <div class="status-copy">
+                                    <strong class="status-handle">@rizkiramandap</strong>
+                                    <span class="status-text">Available for work &amp; internship</span>
+                                </div>
+                                <span class="status-indicator" aria-hidden="true"></span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-cue-wrap">
+                <a href="#about" class="scroll-cue">
+                    <span class="mouse-glyph" aria-hidden="true"></span>
+                    <span>SCROLL DOWN</span>
+                </a>
+            </div>
+
+            <div class="hero-arch" aria-hidden="true">
+                <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
+                    <path id="hero-arch-path" d="M0,88 Q720,0 1440,88 L1440,88 L0,88 Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <section id="about" class="dark-stage about-stage" aria-labelledby="about-heading">
+            <div class="container about-inner reveal">
+                <h2 id="about-heading" class="sr-only">Profil Singkat</h2>
+                <p class="about-statement" id="about-statement">
+                    Saya mengolah <strong>siklus pelaporan keuangan,</strong> perhitungan <strong>pajak PPh &amp; PPN,</strong> serta pencatatan modul <strong>Odoo ERP</strong> secara terstruktur dengan <strong>Microsoft Excel</strong> untuk menghasilkan <strong>data akuntansi yang akurat dan mudah ditelusuri.</strong>
+                </p>
+
+                <ul class="instrument-strip" id="about-instruments" aria-label="Bidang keahlian utama">
+                    <li>FINANCIAL REPORTING</li>
+                    <li class="dot-sep" aria-hidden="true">·</li>
+                    <li>TAXATION (PPH &amp; PPN)</li>
+                    <li class="dot-sep" aria-hidden="true">·</li>
+                    <li>ODOO ERP</li>
+                    <li class="dot-sep" aria-hidden="true">·</li>
+                    <li>MICROSOFT EXCEL</li>
+                    <li class="dot-sep" aria-hidden="true">·</li>
+                    <li>AUDITING</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience" class="dark-stage experience-stage" aria-labelledby="exp-heading">
+            <div class="stage-watermark" aria-hidden="true">EXPERIENCES</div>
+
+            <div class="container">
+                <div class="stage-header stage-header-dark reveal">
+                    <div>
+                        <p class="stage-kicker">CAREER &amp; ACADEMIC ARCHIVE</p>
+                        <h2 id="exp-heading" class="stage-title">EXPERIENCES</h2>
+                    </div>
+                    <p class="stage-note">Peran organisasi, praktikum laboratorium, dan pendidikan terapan.</p>
+                </div>
+
+                <div class="exp-grid" role="region" aria-label="Daftar pengalaman organisasi dan akademik">
+                    <article class="exp-card reveal" style="--stagger: 0;">
+                        <div class="exp-card-top">
+                            <div class="exp-badges">
+                                <span class="exp-type">ORGANIZATIONAL EXPERIENCE</span>
+                                <span class="exp-pill tabular">2026</span>
+                            </div>
+                            <span class="exp-index tabular">01</span>
+                        </div>
+                        <h3 class="exp-role">DIVISI KOMUNIKASI &amp; INFORMASI</h3>
+                        <p class="exp-org">FORUM KOMUNIKASI POLITEKNIK SE-INDONESIA (FKMPI)</p>
+                        <p class="exp-desc">
+                            Mengelola diseminasi informasi resmi antar-politeknik se-Indonesia, menyiapkan materi konten publikasi digital, serta berkoordinasi lintas divisi untuk pembaruan agenda kegiatan nasional.
+                        </p>
+                        <div class="exp-highlights-wrap">
+                            <p class="highlights-label">HIGHLIGHTS</p>
+                            <ul class="exp-highlights-grid">
+                                <li><span class="tabular">01</span> Diseminasi Informasi Resmi</li>
+                                <li><span class="tabular">02</span> Produksi Konten Digital</li>
+                                <li><span class="tabular">03</span> Koordinasi Lintas Politeknik</li>
+                                <li><span class="tabular">04</span> Publikasi Agenda Acara</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-card reveal" style="--stagger: 1;">
+                        <div class="exp-card-top">
+                            <div class="exp-badges">
+                                <span class="exp-type">LABORATORY PRACTICUM</span>
+                                <span class="exp-pill tabular">2024 - PRESENT</span>
+                            </div>
+                            <span class="exp-index tabular">02</span>
+                        </div>
+                        <h3 class="exp-role">ACCOUNTING PRACTICUM</h3>
+                        <p class="exp-org">POLITEKNIK NEGERI SEMARANG</p>
+                        <p class="exp-desc">
+                            Menjalankan praktik siklus pembukuan mulai dari pencatatan jurnal transaksi, penyusunan ayat jurnal penyesuaian, rekonsiliasi saldo akun, hingga pengolahan kertas kerja laporan keuangan di Microsoft Excel.
+                        </p>
+                        <div class="exp-highlights-wrap">
+                            <p class="highlights-label">HIGHLIGHTS</p>
+                            <ul class="exp-highlights-grid">
+                                <li><span class="tabular">01</span> Penjurnalan Bukti Transaksi</li>
+                                <li><span class="tabular">02</span> Ayat Jurnal Penyesuaian</li>
+                                <li><span class="tabular">03</span> Rekonsiliasi Data Keuangan</li>
+                                <li><span class="tabular">04</span> Kertas Kerja Excel Terstruktur</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-card reveal" style="--stagger: 2;">
+                        <div class="exp-card-top">
+                            <div class="exp-badges">
+                                <span class="exp-type">APPLIED BACHELOR DEGREE</span>
+                                <span class="exp-pill tabular">IPK 3.50</span>
+                            </div>
+                            <span class="exp-index tabular">03</span>
+                        </div>
+                        <h3 class="exp-role">D4 KOMPUTERISASI AKUNTANSI</h3>
+                        <p class="exp-org">POLITEKNIK NEGERI SEMARANG · 2024 - PRESENT</p>
+                        <p class="exp-desc">
+                            Menempuh pendidikan vokasi sarjana terapan yang memadukan prinsip akuntansi keuangan, akuntansi biaya, auditing, dan perpajakan dengan pengelolaan sistem informasi akuntansi modern.
+                        </p>
+                        <div class="exp-highlights-wrap">
+                            <p class="highlights-label">HIGHLIGHTS</p>
+                            <ul class="exp-highlights-grid">
+                                <li><span class="tabular">01</span> Akuntansi Keuangan &amp; Biaya</li>
+                                <li><span class="tabular">02</span> Dasar Auditing &amp; Pajak</li>
+                                <li><span class="tabular">03</span> Sistem Informasi Akuntansi</li>
+                                <li><span class="tabular">04</span> Spreadsheet &amp; Komunikasi Bisnis</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="base-stage projects-stage" aria-labelledby="projects-heading">
+            <div class="container">
+                <div class="stage-header reveal">
+                    <div>
+                        <p class="stage-kicker">PORTFOLIO SHOWCASE</p>
+                        <h2 id="projects-heading" class="stage-title">SELECTED PROJECTS</h2>
+                    </div>
+                    <button type="button" class="inline-archive-trigger" data-open-archive>
+                        <span>VIEW ALL PROJECTS</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+                <div class="showcase-list">
+                    <article class="showcase-item reveal" aria-labelledby="proj-1-title">
+                        <div class="showcase-preview" data-slider>
+                            <div class="preview-window">
+                                <div class="preview-slide is-active" data-slide="0">
+                                    <div class="schematic-sheet">
+                                        <div class="sheet-head">
+                                            <span class="sheet-badge">SIMULASI AKADEMIK · SIKLUS BUKU BESAR</span>
+                                            <span class="sheet-code tabular">NERACA LAJUR</span>
+                                        </div>
+                                        <div class="sheet-title">Alur Rekonsiliasi &amp; Kertas Kerja Keuangan</div>
+                                        <div class="sheet-flow">
+                                            <div class="flow-step">
+                                                <strong class="tabular">01</strong>
+                                                <span>Bukti &amp; Jurnal Umum</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">02</strong>
+                                                <span>Buku Besar &amp; Saldo</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">03</strong>
+                                                <span>Jurnal Penyesuaian</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">04</strong>
+                                                <span>Laba Rugi &amp; Neraca</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preview-slide" data-slide="1" hidden>
+                                    <div class="schematic-sheet">
+                                        <div class="sheet-head">
+                                            <span class="sheet-badge">STRUKTUR PELAPORAN</span>
+                                            <span class="sheet-code tabular">STANDAR AKUNTANSI</span>
+                                        </div>
+                                        <div class="sheet-title">Komponen Output Laporan Keuangan</div>
+                                        <ul class="sheet-checklist">
+                                            <li>Laporan Laba Rugi (Pendapatan, Beban Operasional, Laba Bersih)</li>
+                                            <li>Laporan Perubahan Ekuitas akhir periode pembukuan</li>
+                                            <li>Neraca Posisi Keuangan (Keseimbangan Aset, Liabilitas, Ekuitas)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-next-btn" data-slide-next aria-label="Lihat tampilan slide berikutnya untuk Financial Reporting">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="preview-caption-row">
+                                <div>
+                                    <p class="preview-step-count tabular" data-slide-counter>01 / 02</p>
+                                    <p class="preview-step-title" data-slide-label>ALUR REKONSILIASI &amp; KERTAS KERJA</p>
+                                </div>
+                                <div class="preview-bars" aria-hidden="true">
+                                    <span class="bar is-active"></span>
+                                    <span class="bar"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-details">
+                            <p class="project-discipline">AKUNTANSI KEUANGAN</p>
+                            <h3 id="proj-1-title" class="project-title">Financial Reporting &amp; Reconciliation</h3>
+                            <p class="project-summary">
+                                Mencatat dan menganalisis rangkaian transaksi keuangan studi kasus berdasarkan prinsip akuntansi yang berlaku. Menyusun kertas kerja rekonsiliasi secara sistematis hingga menghasilkan laporan laba rugi dan neraca yang seimbang.
+                            </p>
+
+                            <p class="highlights-label">HIGHLIGHTS</p>
+                            <ul class="project-highlights">
+                                <li>Klasifikasi akun dan penjurnalan transaksi harian secara tertib</li>
+                                <li>Penyusunan ayat jurnal penyesuaian akhir periode di Microsoft Excel</li>
+                                <li>Rekonsiliasi selisih saldo antara buku pembantu dan neraca saldo</li>
+                                <li>Penyajian Laporan Laba Rugi, Perubahan Ekuitas, dan Neraca</li>
+                            </ul>
+
+                            <ul class="skill-chips" aria-label="Instrumen proyek Financial Reporting">
+                                <li>ACCOUNTING</li>
+                                <li>RECONCILIATION</li>
+                                <li>FINANCIAL STATEMENTS</li>
+                                <li>MICROSOFT EXCEL</li>
+                            </ul>
+
+                            <button type="button" class="view-project-link" data-open-project="reporting">
+                                <span>VIEW PROJECT</span>
+                                <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <p class="next-project-divider reveal tabular" aria-hidden="true">NEXT PROJECT / 02 / 03</p>
+
+                    <article class="showcase-item showcase-item-reverse reveal" aria-labelledby="proj-2-title">
+                        <div class="showcase-preview" data-slider>
+                            <div class="preview-window">
+                                <div class="preview-slide is-active" data-slide="0">
+                                    <div class="schematic-sheet">
+                                        <div class="sheet-head">
+                                            <span class="sheet-badge">STUDI KASUS FISKAL</span>
+                                            <span class="sheet-code tabular">PPH &amp; PPN</span>
+                                        </div>
+                                        <div class="sheet-title">Skema Perhitungan Pajak Dasar</div>
+                                        <div class="sheet-flow">
+                                            <div class="flow-step">
+                                                <strong class="tabular">01</strong>
+                                                <span>Identifikasi Objek Pajak</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">02</strong>
+                                                <span>Dasar Pengenaan (DPP)</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">03</strong>
+                                                <span>Tarif PPh &amp; PPN</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">04</strong>
+                                                <span>Jurnal Pajak Terutang</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preview-slide" data-slide="1" hidden>
+                                    <div class="schematic-sheet">
+                                        <div class="sheet-head">
+                                            <span class="sheet-badge">KEPATUHAN REGULASI</span>
+                                            <span class="sheet-code tabular">VERIFIKASI TARIF</span>
+                                        </div>
+                                        <div class="sheet-title">Fokus Ketelitian Studi Perpajakan</div>
+                                        <ul class="sheet-checklist">
+                                            <li>Pemisahan PPN Masukan dan PPN Keluaran dari bukti transaksi</li>
+                                            <li>Perhitungan potongan PPh sesuai kategori subjek dan objek</li>
+                                            <li>Pencocokan nilai kewajiban pajak ke dalam pencatatan akuntansi</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-next-btn" data-slide-next aria-label="Lihat tampilan slide berikutnya untuk Taxation Case Studies">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="preview-caption-row">
+                                <div>
+                                    <p class="preview-step-count tabular" data-slide-counter>01 / 02</p>
+                                    <p class="preview-step-title" data-slide-label>SKEMA PERHITUNGAN DPP, PPH &amp; PPN</p>
+                                </div>
+                                <div class="preview-bars" aria-hidden="true">
+                                    <span class="bar is-active"></span>
+                                    <span class="bar"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-details">
+                            <p class="project-discipline">PERPAJAKAN</p>
+                            <h3 id="proj-2-title" class="project-title">Taxation Case Studies (PPh &amp; PPN)</h3>
+                            <p class="project-summary">
+                                Melakukan perhitungan kewajiban pajak dasar secara teliti, mencakup Pajak Penghasilan (PPh) dan Pajak Pertambahan Nilai (PPN), dari skenario transaksi bisnis akademik sesuai ketentuan regulasi perpajakan.
+                            </p>
+
+                            <p class="highlights-label">HIGHLIGHTS</p>
+                            <ul class="project-highlights">
+                                <li>Penentuan Dasar Pengenaan Pajak (DPP) dari skenario transaksi</li>
+                                <li>Perhitungan tarif PPh dan PPN Masukan maupun PPN Keluaran</li>
+                                <li>Pencatatan jurnal akuntansi perpajakan secara terukur</li>
+                                <li>Evaluasi kesesuaian perhitungan terhadap aturan perpajakan berlaku</li>
+                            </ul>
+
+                            <ul class="skill-chips" aria-label="Instrumen proyek Taxation">
+                                <li>TAXATION</li>
+                                <li>PPH &amp; PPN</li>
+                                <li>TAX COMPLIANCE</li>
+                                <li>SPREADSHEET</li>
+                            </ul>
+
+                            <button type="button" class="view-project-link" data-open-project="taxation">
+                                <span>VIEW PROJECT</span>
+                                <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <p class="next-project-divider reveal tabular" aria-hidden="true">NEXT PROJECT / 03 / 03</p>
+
+                    <article class="showcase-item reveal" aria-labelledby="proj-3-title">
+                        <div class="showcase-preview" data-slider>
+                            <div class="preview-window">
+                                <div class="preview-slide is-active" data-slide="0">
+                                    <div class="schematic-sheet">
+                                        <div class="sheet-head">
+                                            <span class="sheet-badge">ENTERPRISE RESOURCE PLANNING</span>
+                                            <span class="sheet-code tabular">ODOO ERP</span>
+                                        </div>
+                                        <div class="sheet-title">Simulasi Alur Modul Akuntansi ERP</div>
+                                        <div class="sheet-flow">
+                                            <div class="flow-step">
+                                                <strong class="tabular">01</strong>
+                                                <span>Master Bagan Akun</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">02</strong>
+                                                <span>Input Faktur &amp; Tagihan</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">03</strong>
+                                                <span>Validasi Pembayaran</span>
+                                            </div>
+                                            <div class="flow-step">
+                                                <strong class="tabular">04</strong>
+                                                <span>Ekspor Laporan Dasar</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preview-slide" data-slide="1" hidden>
+                                    <div class="schematic-sheet">
+                                        <div class="sheet-head">
+                                            <span class="sheet-badge">INTEGRASI DATA</span>
+                                            <span class="sheet-code tabular">SISTEM INFORMASI</span>
+                                        </div>
+                                        <div class="sheet-title">Keunggulan Pembukuan Terintegrasi</div>
+                                        <ul class="sheet-checklist">
+                                            <li>Otomatisasi posting jurnal saat faktur pelanggan atau pemasok divalidasi</li>
+                                            <li>Pelacakan histori pembayaran dan rekonsiliasi kas/bank dalam satu modul</li>
+                                            <li>Penarikan ringkasan neraca dan laba rugi langsung dari basis data sistem</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button type="button" class="slide-next-btn" data-slide-next aria-label="Lihat tampilan slide berikutnya untuk Odoo ERP Simulation">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m9 18 6-6-6-6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="preview-caption-row">
+                                <div>
+                                    <p class="preview-step-count tabular" data-slide-counter>01 / 02</p>
+                                    <p class="preview-step-title" data-slide-label>ALUR INPUT TRANSAKSI &amp; PELAPORAN ODOO</p>
+                                </div>
+                                <div class="preview-bars" aria-hidden="true">
+                                    <span class="bar is-active"></span>
+                                    <span class="bar"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="showcase-details">
+                            <p class="project-discipline">SISTEM INFORMASI AKUNTANSI</p>
+                            <h3 id="proj-3-title" class="project-title">Odoo ERP Simulation</h3>
+                            <p class="project-summary">
+                                Mengoperasikan sistem Enterprise Resource Planning (Odoo) untuk memproses input transaksi keuangan, mensimulasikan alur kerja modul akuntansi antar-bagian, dan menarik laporan keuangan dasar.
+                            </p>
+
+                            <p class="highlights-label">HIGHLIGHTS</p>
+                            <ul class="project-highlights">
+                                <li>Pencatatan faktur penjualan, tagihan pembelian, dan jurnal kas di Odoo</li>
+                                <li>Penelusuran dampak transaksi otomatis terhadap buku besar sistem</li>
+                                <li>Simulasi alur persetujuan dan pencocokan pembayaran</li>
+                                <li>Pembuatan dan pemeriksaan laporan keuangan dasar dari sistem ERP</li>
+                            </ul>
+
+                            <ul class="skill-chips" aria-label="Instrumen proyek Odoo ERP">
+                                <li>ODOO ERP</li>
+                                <li>ACCOUNTING SYSTEM</li>
+                                <li>DATA ENTRY</li>
+                                <li>WORKFLOW</li>
+                            </ul>
+
+                            <button type="button" class="view-project-link" data-open-project="odoo">
+                                <span>VIEW PROJECT</span>
+                                <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="center-cta-row reveal">
+                    <button type="button" class="pill-btn pill-btn-dark" data-open-archive>
+                        <span>VIEW ALL PROJECTS</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="competency" class="base-stage competency-stage" aria-labelledby="comp-heading">
+            <div class="stage-watermark stage-watermark-light" aria-hidden="true">ACADEMIC</div>
+
+            <div class="container">
+                <div class="stage-header reveal">
+                    <div>
+                        <p class="stage-kicker">ACADEMIC PROFILE</p>
+                        <h2 id="comp-heading" class="stage-title">COMPETENCY &amp; CURRICULUM</h2>
+                    </div>
+                    <p class="stage-note">Ringkasan capaian akademik nyata dan bidang studi di Politeknik Negeri Semarang.</p>
+                </div>
+
+                <div class="competency-grid reveal">
+                    <div class="metrics-column">
+                        <div class="metric-card metric-card-main">
+                            <p class="metric-label">INDEKS PRESTASI KUMULATIF</p>
+                            <p class="metric-value tabular" id="gpa-counter" data-target="3.50">3.50</p>
+                            <p class="metric-sub">Skala 4.00 · Politeknik Negeri Semarang</p>
+                        </div>
+                        <div class="metrics-sub-row">
+                            <div class="metric-card">
+                                <p class="metric-label">JENJANG</p>
+                                <p class="metric-small-val">D4</p>
+                                <p class="metric-sub">Sarjana Terapan</p>
+                            </div>
+                            <div class="metric-card">
+                                <p class="metric-label">ANGKATAN</p>
+                                <p class="metric-small-val tabular">2024</p>
+                                <p class="metric-sub">Mahasiswa Aktif</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="curriculum-card">
+                        <div class="curriculum-top">
+                            <h3 class="curriculum-title">Matriks Mata Kuliah &amp; Perangkat Kerja</h3>
+                            <div class="domain-filters" role="group" aria-label="Filter kategori kompetensi">
+                                <button type="button" class="domain-chip is-active" data-domain-filter="all" aria-pressed="true">Semua</button>
+                                <button type="button" class="domain-chip" data-domain-filter="akuntansi" aria-pressed="false">Akuntansi</button>
+                                <button type="button" class="domain-chip" data-domain-filter="pajak" aria-pressed="false">Pajak &amp; Audit</button>
+                                <button type="button" class="domain-chip" data-domain-filter="sistem" aria-pressed="false">Sistem &amp; Data</button>
+                            </div>
+                        </div>
+
+                        <ul class="module-matrix" id="module-matrix">
+                            <li class="module-cell" data-domain="akuntansi">
+                                <span class="module-cat">AKUNTANSI</span>
+                                <strong>Akuntansi Keuangan</strong>
+                            </li>
+                            <li class="module-cell" data-domain="akuntansi">
+                                <span class="module-cat">AKUNTANSI</span>
+                                <strong>Akuntansi Biaya</strong>
+                            </li>
+                            <li class="module-cell" data-domain="pajak">
+                                <span class="module-cat">PAJAK &amp; AUDIT</span>
+                                <strong>Perpajakan (PPh &amp; PPN)</strong>
+                            </li>
+                            <li class="module-cell" data-domain="pajak">
+                                <span class="module-cat">PAJAK &amp; AUDIT</span>
+                                <strong>Auditing</strong>
+                            </li>
+                            <li class="module-cell" data-domain="sistem">
+                                <span class="module-cat">SISTEM &amp; DATA</span>
+                                <strong>Sistem Informasi Akuntansi</strong>
+                            </li>
+                            <li class="module-cell" data-domain="sistem">
+                                <span class="module-cat">SISTEM &amp; DATA</span>
+                                <strong>Simulasi Odoo ERP</strong>
+                            </li>
+                            <li class="module-cell" data-domain="sistem">
+                                <span class="module-cat">SISTEM &amp; DATA</span>
+                                <strong>Aplikasi Spreadsheet (Excel)</strong>
+                            </li>
+                            <li class="module-cell" data-domain="akuntansi">
+                                <span class="module-cat">KOMUNIKASI</span>
+                                <strong>Komunikasi Bisnis</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="dark-stage contact-stage" aria-labelledby="contact-heading">
+            <div class="stage-watermark" aria-hidden="true">CONTACT</div>
+
+            <div class="container contact-inner reveal">
+                <p class="contact-kicker">GET IN TOUCH</p>
+                <p class="contact-location tabular">
+                    SEMARANG, ID / 4.41.24.3.27 · <span id="wib-time">WIB</span>
+                </p>
+                <h2 id="contact-heading" class="contact-giant">LET’S WORK<br>TOGETHER</h2>
+
+                <div class="contact-pills-row">
+                    <a href="mailto:rizki.44124327@mhs.polines.ac.id" class="contact-pill">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-10 6L2 7"></path>
+                        </svg>
+                        <span>rizki.44124327@mhs.polines.ac.id</span>
+                    </a>
+
+                    <button type="button" id="copy-email-btn" class="contact-pill contact-pill-btn" data-email="rizki.44124327@mhs.polines.ac.id">
+                        Salin Email
+                    </button>
+
+                    <a href="https://wa.me/6285156309320" target="_blank" rel="noopener noreferrer" class="contact-pill tabular">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>0851-5630-9320</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/rizki-ramanda-putra-6647b1380" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        </svg>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                </div>
+
+                <div class="contact-form-box">
+                    <h3 class="form-box-title">Kirim Pesan Langsung</h3>
+                    <p id="form-helper-text" class="form-box-note">Terbuka untuk peluang magang, proyek akuntansi/pajak, dan kolaborasi akademik. Semua kolom wajib diisi.</p>
+
+                    <form id="portfolio-form" class="showcase-form" action="https://formspree.io/f/xqpkgeew" method="POST" novalidate aria-describedby="form-helper-text">
+                        <div class="form-two-col">
+                            <div class="field-block">
+                                <label for="field-name">Nama Lengkap</label>
+                                <input
+                                    type="text"
+                                    id="field-name"
+                                    name="name"
+                                    autocomplete="name"
+                                    placeholder="Nama lengkap atau nama instansi"
+                                    required
+                                    aria-describedby="err-name"
+                                >
+                                <p id="err-name" class="field-err" hidden></p>
+                            </div>
+
+                            <div class="field-block">
+                                <label for="field-email">Alamat Email</label>
+                                <input
+                                    type="email"
+                                    id="field-email"
+                                    name="email"
+                                    autocomplete="email"
+                                    placeholder="email@instansi.com"
+                                    required
+                                    aria-describedby="err-email"
+                                >
+                                <p id="err-email" class="field-err" hidden></p>
+                            </div>
+                        </div>
+
+                        <div class="field-block">
+                            <label for="field-message">Isi Pesan</label>
+                            <textarea
+                                id="field-message"
+                                name="message"
+                                rows="4"
+                                placeholder="Tuliskan keperluan magang, rekrutmen, atau diskusi proyek..."
+                                required
+                                aria-describedby="err-message"
+                            ></textarea>
+                            <p id="err-message" class="field-err" hidden></p>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="btn-submit" class="pill-btn pill-btn-light">
+                                Kirim Pesan
+                            </button>
+                        </div>
+
+                        <div id="form-status" class="form-status-banner" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p><strong>Rizki Ramanda Putra</strong> · D4 Komputerisasi Akuntansi, Politeknik Negeri Semarang</p>
+            <p class="tabular">Semarang, Jawa Tengah · NIM 4.41.24.3.27</p>
+        </div>
+    </footer>
+
+    <div id="archive-overlay" class="full-overlay" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+        <div class="overlay-scroll">
+            <div class="container overlay-container">
+                <div class="overlay-topbar">
+                    <span class="overlay-brand">RIZKI / PROJECT ARCHIVE</span>
+                    <button type="button" class="close-pill close-pill-surface" data-close-overlay>
+                        <span>KEMBALI</span>
+                        <span aria-hidden="true">✕</span>
+                    </button>
+                </div>
+
+                <div class="archive-hero">
+                    <div class="archive-watermark" aria-hidden="true">WORK</div>
+                    <p class="stage-kicker tabular">PROJECT INDEX / 03</p>
+                    <h2 id="archive-title" class="archive-heading">All projects.</h2>
+                    <p class="archive-lead">
+                        Arsip studi kasus praktik pelaporan keuangan, perhitungan pajak, dan simulasi sistem ERP selama menempuh studi Komputerisasi Akuntansi.
+                    </p>
+                </div>
+
+                <div class="archive-controls">
+                    <div class="archive-filter-pills" role="group" aria-label="Filter disiplin studi kasus">
+                        <button type="button" class="archive-pill is-active" data-archive-cat="all" aria-pressed="true">ALL PROJECTS <span class="tabular">03</span></button>
+                        <button type="button" class="archive-pill" data-archive-cat="accounting" aria-pressed="false">AKUNTANSI <span class="tabular">01</span></button>
+                        <button type="button" class="archive-pill" data-archive-cat="taxation" aria-pressed="false">PERPAJAKAN <span class="tabular">01</span></button>
+                        <button type="button" class="archive-pill" data-archive-cat="erp" aria-pressed="false">SISTEM ERP <span class="tabular">01</span></button>
+                    </div>
+
+                    <div class="archive-search-box">
+                        <label for="archive-search" class="sr-only">Cari kata kunci proyek</label>
+                        <input type="search" id="archive-search" placeholder="Cari studi kasus (misal: Odoo, PPN, Neraca)...">
+                    </div>
+                </div>
+
+                <p id="archive-count-label" class="archive-count tabular" aria-live="polite">MENAMPILKAN 03 STUDI KASUS</p>
+
+                <div id="archive-grid" class="archive-grid">
+                    <article class="archive-card" data-cat="accounting" data-keywords="financial reporting akuntansi keuangan neraca laba rugi rekonsiliasi excel jurnal">
+                        <p class="archive-card-meta"><span class="tabular">01</span> / AKUNTANSI KEUANGAN</p>
+                        <h3 class="archive-card-title">Financial Reporting &amp; Reconciliation</h3>
+                        <p class="archive-card-desc">
+                            Pencatatan siklus akuntansi penuh dari jurnal transaksi dan penyesuaian hingga rekonsiliasi neraca saldo, laporan laba rugi, dan neraca.
+                        </p>
+                        <button type="button" class="view-project-link" data-open-project="reporting">
+                            <span>BUKA RINCIAN STUDI</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                    </article>
+
+                    <article class="archive-card" data-cat="taxation" data-keywords="taxation perpajakan pph ppn pajak dpp kepatuhan fiskal">
+                        <p class="archive-card-meta"><span class="tabular">02</span> / PERPAJAKAN</p>
+                        <h3 class="archive-card-title">Taxation Case Studies (PPh &amp; PPN)</h3>
+                        <p class="archive-card-desc">
+                            Perhitungan Dasar Pengenaan Pajak (DPP), tarif PPh, serta rekonsiliasi PPN Masukan dan Keluaran berdasarkan skenario kasus akademik.
+                        </p>
+                        <button type="button" class="view-project-link" data-open-project="taxation">
+                            <span>BUKA RINCIAN STUDI</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                    </article>
+
+                    <article class="archive-card" data-cat="erp" data-keywords="odoo erp sistem informasi akuntansi faktur tagihan modul database">
+                        <p class="archive-card-meta"><span class="tabular">03</span> / SISTEM INFORMASI AKUNTANSI</p>
+                        <h3 class="archive-card-title">Odoo ERP Simulation</h3>
+                        <p class="archive-card-desc">
+                            Simulasi input transaksi faktur, pembayaran, penelusuran posting jurnal otomatis, dan pembuatan laporan keuangan dasar di Odoo ERP.
+                        </p>
+                        <button type="button" class="view-project-link" data-open-project="odoo">
+                            <span>BUKA RINCIAN STUDI</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                    </article>
+                </div>
+
+                <div id="archive-empty" class="archive-empty-state" hidden>
+                    <p class="empty-title">Tidak ditemukan studi kasus yang cocok dengan filter atau kata kunci tersebut.</p>
+                    <button type="button" id="archive-reset-btn" class="pill-btn pill-btn-dark">Tampilkan Semua Proyek</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-overlay" class="full-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+        <div class="overlay-scroll">
+            <div class="container overlay-container">
+                <div class="overlay-topbar">
+                    <button type="button" class="back-text-btn" id="detail-to-archive-btn">
+                        <span aria-hidden="true">←</span>
+                        <span>ALL PROJECTS</span>
+                    </button>
+                    <button type="button" class="close-pill close-pill-surface" data-close-overlay>
+                        <span>TUTUP</span>
+                        <span aria-hidden="true">✕</span>
+                    </button>
+                </div>
+
+                <div class="detail-header-grid">
+                    <div>
+                        <p id="detail-kicker" class="stage-kicker tabular">PROJECT 01 / AKUNTANSI KEUANGAN</p>
+                        <h2 id="detail-title" class="detail-heading">Financial Reporting &amp; Reconciliation</h2>
+                        <p id="detail-summary" class="detail-lead"></p>
+                    </div>
+                    <dl class="detail-meta-list">
+                        <div>
+                            <dt>PERAN</dt>
+                            <dd id="detail-role">Mahasiswa Praktikum Akuntansi</dd>
+                        </div>
+                        <div>
+                            <dt>BIDANG</dt>
+                            <dd id="detail-discipline">Akuntansi Keuangan</dd>
+                        </div>
+                        <div>
+                            <dt>INSTITUSI</dt>
+                            <dd>Politeknik Negeri Semarang</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="detail-study-section">
+                    <div class="detail-study-header">
+                        <div>
+                            <p class="stage-kicker">PROJECT STUDY</p>
+                            <h3 class="detail-subheading">Contribution &amp; Workflow</h3>
+                        </div>
+                        <p class="stage-note">Tahapan pengerjaan praktik dan hasil pembelajaran utama.</p>
+                    </div>
+
+                    <div class="detail-two-col">
+                        <div>
+                            <p class="highlights-label">TAHAPAN PENGERJAAN</p>
+                            <ol id="detail-steps" class="detail-steps-list"></ol>
+                        </div>
+
+                        <div class="detail-outcome-box">
+                            <p class="outcome-kicker">RUANG LINGKUP &amp; HASIL</p>
+                            <p id="detail-outcome-lead" class="outcome-lead"></p>
+                            <ul id="detail-outcomes" class="outcome-bullets"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-tools-row">
+                    <div>
+                        <p class="highlights-label">INSTRUMEN &amp; KOMPETENSI</p>
+                        <p class="stage-note">Perangkat dan konsep yang digunakan dalam studi kasus ini.</p>
+                    </div>
+                    <ul id="detail-tags" class="skill-chips"></ul>
+                </div>
+
+                <div class="detail-next-bar">
+                    <button type="button" id="detail-next-btn" class="next-project-btn">
+                        <span class="next-label">PROYEK BERIKUTNYA</span>
+                        <strong id="detail-next-title">Taxation Case Studies (PPh &amp; PPN)</strong>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
